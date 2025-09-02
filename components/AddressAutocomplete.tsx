@@ -45,7 +45,7 @@ export default function AddressAutocomplete() {
     let sessionToken = new google.maps.places.AutocompleteSessionToken();
 
     const autocomplete = new google.maps.places.Autocomplete(el, {
-      types: ["geocode"],
+      // types: ["geocode"],
       componentRestrictions: { country: "co" },
       fields: [
         "formatted_address",
@@ -67,8 +67,6 @@ export default function AddressAutocomplete() {
         return;
       }
 
-      console.log("Place result: ", result);
-
       setPlace({
         address: result.formatted_address || result.name || "",
         lat: result.geometry.location.lat(),
@@ -87,6 +85,12 @@ export default function AddressAutocomplete() {
       google.maps.event.removeListener(listener);
     };
   }, []);
+
+  useEffect(() => {
+    if (!place) return;
+
+    console.log("Selected place: ", place);
+  }, [place]);
 
   return (
     <div className="flex flex-col gap-4 w-full max-w-lg">
