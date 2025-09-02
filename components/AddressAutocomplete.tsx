@@ -120,6 +120,9 @@ export default function AddressAutocomplete() {
             <p>
               <strong>Nomenclatura:</strong> {place.nomenclature}
             </p>
+            <p>
+              <strong>Nombre:</strong> {place.name}
+            </p>
           </CardContent>
         </Card>
       )}
