@@ -8,6 +8,7 @@ type SelectedPlace = {
   address: string;
   lat: number;
   lng: number;
+  name: string;
   raw: google.maps.places.PlaceResult;
   nomenclature: string;
 };
@@ -71,8 +72,9 @@ export default function AddressAutocomplete() {
         address: result.formatted_address || result.name || "",
         lat: result.geometry.location.lat(),
         lng: result.geometry.location.lng(),
-        raw: result,
+        name: result.name || "",
         nomenclature: extractNomenclature(result.address_components ?? []),
+        raw: result,
       });
 
       // Reiniciar token
